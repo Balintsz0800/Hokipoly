@@ -6,9 +6,9 @@ public class Player
     public int id;
     public string username;
     public bool ready;
-
     public int currentCell;
     public int money;
+    public int tokenID = -1;
 }
 
 public class PlayerManager : MonoBehaviour
@@ -30,12 +30,14 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
-    public void AddPlayer(int id, string username)
+    public void AddPlayer(int id, string username, int tokenID = -1, bool ready = false)
     {
         players.Add(new Player
         {
             id = id,
-            username = username
+            username = username,
+            tokenID = tokenID,
+            ready = ready
         });
     }
 
@@ -51,5 +53,10 @@ public class PlayerManager : MonoBehaviour
     {
         player = players.Find(x => x.id == id);
         return player != null;
+    }
+
+    public bool IsTokenTaken(int tokenID, int exceptPlayerID = -1)
+    {
+        return players.Exists(player => player.tokenID == tokenID && player.id != exceptPlayerID);
     }
 }

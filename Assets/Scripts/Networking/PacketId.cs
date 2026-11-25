@@ -2,7 +2,8 @@ public enum ClientPacketId : ushort
 {
     Ready,
     Username,
-    Roll
+    Roll,
+    SelectToken
 }
 
 public enum ServerPacketId : ushort
@@ -17,5 +18,7 @@ public enum ServerPacketId : ushort
     PlayerTurn,
     
     MovePlayer,
-    UpdateMoney
+    UpdateMoney,
+    
+    PlayerTokenSelected
 }

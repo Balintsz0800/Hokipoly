@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LobbyUIManager : MonoBehaviour
 {
@@ -13,6 +15,53 @@ public class LobbyUIManager : MonoBehaviour
     public GameObject startButton;
 
     public bool ready;
+    
+    [SerializeField] private Button[] tokenButtons;
+    [SerializeField] private Sprite[]  tokenSprites;
+    public int TokenCount => tokenSprites.Length;
+
+    private void Start()
+    {
+        SetupTokenButtons();
+        RefreshLobbyUI();
+    }
+
+    private void SetupTokenButtons()
+    {
+        for (int i = 0; i < tokenSprites.Length; i++)
+        {
+            int tokenId = i;
+
+            if (tokenButtons[i] == null)
+            {
+                continue;
+            }
+            
+            tokenButtons[i].onClick.AddListener(() => SelectToken(tokenId));
+        }
+    }
+
+    public Sprite GetTokenSprite(int tokenId)
+    {
+        if (tokenId < 0 || tokenId >= TokenCount)
+        {
+            return null;
+        }
+        
+        return tokenSprites[tokenId];
+    }
+
+    private void SelectToken(int tokenId)
+    {
+        if (NetworkManager.Instance.isHost)
+        {
+            ServerHandle.SelectToken(NetworkManager.Instance.myId, tokenId);
+        }
+        else
+        {
+            ClientSend.SelectToken(tokenId);
+        }
+    }
 
     private void BuildLobbyUI()
     {
@@ -31,6 +80,9 @@ public class LobbyUIManager : MonoBehaviour
             lobbyPlayerUIElement.SetPlayerNameText(player.username);
             lobbyPlayerUIElement.SetReadyText(player.ready);
             
+            int displayedTokenID = player.tokenID == -1  ? 0 : player.tokenID;
+            lobbyPlayerUIElement.SetTokenImg(GetTokenSprite(displayedTokenID));
+            
             lobbyPlayerUIElements.Add(lobbyPlayerUIElement);
         }
     }
@@ -38,6 +90,24 @@ public class LobbyUIManager : MonoBehaviour
     public void RefreshLobbyUI()
     {
         BuildLobbyUI();
+        RefreshTokenButtons();
+    }
+
+    private void RefreshTokenButtons()
+    {
+        for (int i = 0; i < tokenButtons.Length; i++)
+        {
+            if (tokenButtons[i] == null)
+            {
+                continue;
+            }
+            
+            bool isTaken = PlayerManager.Instance.IsTokenTaken(i, NetworkManager.Instance.myId);
+            
+            bool isReady = PlayerManager.Instance.TryGetPlayer(NetworkManager.Instance.myId, out Player player) && player.ready;
+            
+            tokenButtons[i].interactable = !isTaken && !isReady;
+        }
     }
 
     public void PlayerReady(int playerId, bool ready)
@@ -58,11 +128,11 @@ public class LobbyUIManager : MonoBehaviour
     {
         if (NetworkManager.Instance.isHost)
         {
-            if (PlayerManager.Instance.TryGetPlayer(0, out Player player))
+            if (PlayerManager.Instance.TryGetPlayer(NetworkManager.Instance.myId, out Player player))
             {
                 player.ready = !player.ready;
-                PlayerReady(0, player.ready);
-                ServerSend.PlayerReady(0, player.ready);
+                PlayerReady(NetworkManager.Instance.myId, player.ready);
+                ServerSend.PlayerReady(NetworkManager.Instance.myId, player.ready);
             }
         }
         else

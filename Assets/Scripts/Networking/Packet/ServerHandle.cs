@@ -13,14 +13,63 @@ public static class ServerHandle
 
     public static void Ready(NetPeer sender, NetDataReader reader)
     {
-        if(!PlayerManager.Instance.TryGetPlayer(sender.Id, out Player player)) return;
-        
-        player.ready = !player.ready;
-        
-        ServerSend.PlayerReady(sender.Id, player.ready);
-        UIManager.Instance.LobbyUI.PlayerReady(sender.Id, player.ready);
+        ToggleReady(sender.Id);   
     }
-    
+
+    private static void ToggleReady(int playerID)
+    {
+        if (!PlayerManager.Instance.TryGetPlayer(playerID, out Player player))
+        {
+            return;
+        }
+
+        bool newReadyState = !player.ready;
+
+        if (newReadyState && player.tokenID < 0)
+        {
+            return;
+        }
+        
+        player.ready = newReadyState;
+        
+        ServerSend.PlayerReady(playerID, player.ready);
+        UIManager.Instance.LobbyUI.PlayerReady(playerID, player.ready);
+    }
+
+    public static void SelectToken(NetPeer sender, NetDataReader reader)
+    {
+        int tokenID = reader.GetInt();
+        SelectToken(sender.Id, tokenID);
+    }
+
+    public static void SelectToken(int tokenID, int playerID)
+    {
+        if (!PlayerManager.Instance.TryGetPlayer(playerID, out Player player))
+        {
+            return;
+        }
+
+        if (player.ready)
+        {
+            return;
+        }
+
+        if (tokenID < 0 || tokenID >= UIManager.Instance.LobbyUI.TokenCount)
+        {
+            return;
+        }
+
+        if (PlayerManager.Instance.IsTokenTaken(tokenID, playerID))
+        {
+            return;
+        }
+        
+        player.tokenID = tokenID;
+        
+        ServerSend.PlayerTokenSelected(playerID, tokenID);
+        UIManager.Instance.LobbyUI.RefreshLobbyUI();
+    }
+
     public static void Roll(NetPeer sender, NetDataReader reader)
     {
         Debug.Log($"Player{sender.Id} rolled");

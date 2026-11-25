@@ -25,6 +25,8 @@ public class GameUIManager : MonoBehaviour
 
             element.gameObject.SetActive(true);
             element.SetPlayerName(player.username);
+            element.SetMoney(player.money);
+            element.SetTokenImage(UIManager.Instance.LobbyUI.GetTokenSprite(player.tokenID));
         }
     }
 

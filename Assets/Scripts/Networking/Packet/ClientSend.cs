@@ -15,9 +15,11 @@ public static class ClientSend
     
     public static void Roll()
     {
-        NetworkManager.Instance.Client.SendPacket(ClientPacketId.Roll, writer =>
-        {
-            
-        });
+        NetworkManager.Instance.Client.SendPacket(ClientPacketId.Roll);
+    }
+
+    public static void SelectToken(int tokenID)
+    {
+        NetworkManager.Instance.Client.SendPacket(ClientPacketId.SelectToken, writer =>  writer.Put(tokenID));
     }
 }

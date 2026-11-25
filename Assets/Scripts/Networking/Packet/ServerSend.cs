@@ -8,21 +8,25 @@ public static class ServerSend
         });
     }
     
-    public static void PlayerJoined(int playerId, string username)
+    public static void PlayerJoined(int playerId, string username, int tokenID, bool ready)
     {
         NetworkManager.Instance.Server.SendPacketToAllExcept(ServerPacketId.PlayerJoined, playerId, writer =>
         {
             writer.Put((ushort)playerId);
             writer.Put(username);
+            writer.Put(tokenID);
+            writer.Put(ready);
         });
     }
     
-    public static void PlayerJoined(int target, int playerId, string username)
+    public static void PlayerJoined(int target, int playerId, string username, int tokenID, bool ready)
     {
         NetworkManager.Instance.Server.SendPacketTo(ServerPacketId.PlayerJoined, target, writer =>
         {
             writer.Put((ushort)playerId);
             writer.Put(username);
+            writer.Put(tokenID);
+            writer.Put(ready);
         });
     }
 
@@ -40,6 +44,15 @@ public static class ServerSend
         {
             writer.Put((ushort)playerId);
             writer.Put(ready);
+        });
+    }
+
+    public static void PlayerTokenSelected(int playerId, int tokenID)
+    {
+        NetworkManager.Instance.Server.SendPacketToAll(ServerPacketId.PlayerTokenSelected, writer =>
+        {
+            writer.Put((ushort)playerId);
+            writer.Put(tokenID);
         });
     }
 

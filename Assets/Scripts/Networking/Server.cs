@@ -42,6 +42,7 @@ public class Server
         PacketRouter.RegisterServerPacket((ushort)ClientPacketId.Username, ServerHandle.Username);
         PacketRouter.RegisterServerPacket((ushort)ClientPacketId.Ready, ServerHandle.Ready);
         PacketRouter.RegisterServerPacket((ushort)ClientPacketId.Roll, ServerHandle.Roll);
+        PacketRouter.RegisterServerPacket((ushort)ClientPacketId.SelectToken, ServerHandle.SelectToken);
     }
 
     private void OnConnectionRequest(ConnectionRequest request)
