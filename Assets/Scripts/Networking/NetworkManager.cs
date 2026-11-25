@@ -8,7 +8,6 @@ public class NetworkManager : MonoBehaviour
     public Server Server;
 
     public bool isHost;
-
     public int myId;
     
     public static NetworkManager Instance;
@@ -79,20 +78,20 @@ public class NetworkManager : MonoBehaviour
     }
     
 
-    public void OnPlayerJoined(int playerId, string username)
+    public void OnPlayerJoined(int playerId, string username, int tokenID = -1, bool ready = false)
     {
         Debug.Log($"{username} joined the game ({playerId})");
         
         if (PlayerManager.Instance.TryGetPlayer(playerId, out _)) return;
-        PlayerManager.Instance.AddPlayer(playerId, username);
+        PlayerManager.Instance.AddPlayer(playerId, username, tokenID, ready);
         
         if (isHost)
         {
-            ServerSend.PlayerJoined(playerId, username);
+            ServerSend.PlayerJoined(playerId, username, tokenID, ready);
 
             foreach (Player player in PlayerManager.Instance.players)
             {
-                ServerSend.PlayerJoined(playerId, player.id, player.username);
+                ServerSend.PlayerJoined(playerId, player.id, player.username, player.tokenID, player.ready);
             }
         }
         

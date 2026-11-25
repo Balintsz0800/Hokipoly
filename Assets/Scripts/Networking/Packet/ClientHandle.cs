@@ -5,7 +5,6 @@ public static class ClientHandle
     public static void Id(NetDataReader reader)
     {
         int playerId = reader.GetUShort();
-        
         NetworkManager.Instance.myId = playerId;
     }
     
@@ -13,8 +12,10 @@ public static class ClientHandle
     {
         int playerId = reader.GetUShort();
         string username = reader.GetString();
+        int tokenID = reader.GetInt();
+        bool ready = reader.GetBool();
         
-        NetworkManager.Instance.OnPlayerJoined(playerId, username);
+        NetworkManager.Instance.OnPlayerJoined(playerId, username, tokenID, ready);
     }
 
     public static void PlayerLeft(NetDataReader reader)
@@ -30,6 +31,14 @@ public static class ClientHandle
         bool ready = reader.GetBool();
         
         UIManager.Instance.LobbyUI.PlayerReady(playerId, ready);
+    }
+
+    public static void PlayerTokenSelected(NetDataReader reader)
+    {
+        int playerId = reader.GetUShort();
+        int tokenID = reader.GetInt();
+        
+        UIManager.Instance.LobbyUI.RefreshLobbyUI();
     }
     
     public static void StartGame(NetDataReader reader)

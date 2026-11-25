@@ -12,14 +12,20 @@
   <component name="ChangeListManager">
     <list default="true" id="acd2d03a-84e3-478d-a74a-30badfa670d8" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Hokipoly/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Hokipoly/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/LobbyPlayer.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/LobbyPlayer.prefab.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GameManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Client.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Client.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/NetworkManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/NetworkManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Packet/ClientHandle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Packet/ClientHandle.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Packet/ClientSend.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Packet/ClientSend.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Packet/ServerHandle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Packet/ServerHandle.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Packet/ServerSend.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Packet/ServerSend.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/PacketId.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/PacketId.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Networking/Server.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Networking/Server.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/GameUIManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/GameUIManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/LobbyPlayerUIElement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/LobbyPlayerUIElement.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/LobbyUIManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/LobbyUIManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/PlayerListUIElement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/PlayerListUIElement.cs" afterDir="false" />
     </list>
@@ -52,61 +58,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="6.501402288268254E-73" />
-      <entry key="MS500" value="3.6540629242969564E-15" />
-      <entry key="S2" value="2.810509685849438E-4" />
-      <entry key="S5" value="0.06672639241106944" />
-      <entry key="S10" value="0.9260655678607528" />
-      <entry key="S30" value="9.559305287325015" />
-      <entry key="S60" value="18.70027034873676" />
-      <entry key="M2" value="28.692174098183838" />
-      <entry key="M5" value="44.71754753465261" />
-      <entry key="M10" value="69.13577029061446" />
-      <entry key="M15" value="93.18999894614268" />
-      <entry key="M30" value="168.92275397523144" />
-      <entry key="H1" value="332.1448199417841" />
-      <entry key="H2" value="635.7575184580132" />
-      <entry key="H4" value="1112.3741995160449" />
-      <entry key="D1" value="2261.8179753253726" />
-      <entry key="W1" value="2628.110864635805" />
+      <entry key="MS100" value="1.5210480132365346E-13" />
+      <entry key="MS500" value="0.0028688180208553504" />
+      <entry key="S2" value="0.33689030242569123" />
+      <entry key="S5" value="1.00366006481532" />
+      <entry key="S10" value="1.7255202553197844" />
+      <entry key="S30" value="3.220242606335503" />
+      <entry key="S60" value="3.969101940976031" />
+      <entry key="M2" value="4.663991032233945" />
+      <entry key="M5" value="10.118562845605322" />
+      <entry key="M10" value="22.41025932495557" />
+      <entry key="M15" value="33.335463460487674" />
+      <entry key="M30" value="79.87345002019853" />
+      <entry key="H1" value="229.63498206172366" />
+      <entry key="H2" value="561.3343455984343" />
+      <entry key="H4" value="1116.9611953634208" />
+      <entry key="D1" value="2614.7962073869576" />
+      <entry key="W1" value="3134.2988586226866" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0013816946518728" />
-      <entry key="MS500" value="1.3433487320390969" />
-      <entry key="S2" value="2.580774685936002" />
-      <entry key="S5" value="3.56830614422199" />
-      <entry key="S10" value="4.8454704634299" />
-      <entry key="S30" value="8.063585353493618" />
-      <entry key="S60" value="10.075239306491184" />
-      <entry key="M2" value="12.0113605951403" />
-      <entry key="M5" value="15.585100645960116" />
-      <entry key="M10" value="21.522634857352955" />
-      <entry key="M15" value="27.519846791783667" />
-      <entry key="M30" value="47.4782347902249" />
-      <entry key="H1" value="89.93903308246902" />
-      <entry key="H2" value="161.18847271108396" />
-      <entry key="H4" value="261.85257099107747" />
-      <entry key="D1" value="487.22863949657284" />
-      <entry key="W1" value="556.9534039245259" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000105598584106" />
+      <entry key="S2" value="1.1088140303075609" />
+      <entry key="S5" value="1.954388801134654" />
+      <entry key="S10" value="3.3166119439604844" />
+      <entry key="S30" value="5.688117946815797" />
+      <entry key="S60" value="6.70317714286977" />
+      <entry key="M2" value="7.370689144402397" />
+      <entry key="M5" value="9.779027345670679" />
+      <entry key="M10" value="15.184529302884277" />
+      <entry key="M15" value="19.56607998564462" />
+      <entry key="M30" value="32.604988621329795" />
+      <entry key="H1" value="68.22922920360278" />
+      <entry key="H2" value="145.24573929442525" />
+      <entry key="H4" value="267.3910313588774" />
+      <entry key="D1" value="573.1994044808773" />
+      <entry key="W1" value="675.5000920132483" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0036968454927054487" />
-      <entry key="MS500" value="0.43485965675256594" />
-      <entry key="S2" value="2.0107466569590664" />
-      <entry key="S5" value="3.297545544989769" />
-      <entry key="S10" value="5.5073899676913864" />
-      <entry key="S30" value="17.418219691348206" />
-      <entry key="S60" value="28.62442014461624" />
-      <entry key="M2" value="40.59971527431679" />
-      <entry key="M5" value="60.24096613898066" />
-      <entry key="M10" value="90.61301890648343" />
-      <entry key="M15" value="120.67025166389655" />
-      <entry key="M30" value="216.36586739844543" />
-      <entry key="H1" value="422.04907219233854" />
-      <entry key="H2" value="796.9120389904657" />
-      <entry key="H4" value="1374.1957146088478" />
-      <entry key="D1" value="2749.0352907271645" />
-      <entry key="W1" value="3185.0623605790106" />
+      <entry key="MS100" value="0.02076071584525863" />
+      <entry key="MS500" value="0.46173048824226937" />
+      <entry key="S2" value="1.170291226310735" />
+      <entry key="S5" value="2.6587640891491087" />
+      <entry key="S10" value="4.734130316988015" />
+      <entry key="S30" value="8.702373685971047" />
+      <entry key="S60" value="10.545595865600388" />
+      <entry key="M2" value="11.96310336203205" />
+      <entry key="M5" value="19.854961757033045" />
+      <entry key="M10" value="37.556912649696415" />
+      <entry key="M15" value="52.866758405308545" />
+      <entry key="M30" value="112.44549491171635" />
+      <entry key="H1" value="297.8280308350914" />
+      <entry key="H2" value="706.5423881331149" />
+      <entry key="H4" value="1384.317011044523" />
+      <entry key="D1" value="3187.9819394233023" />
+      <entry key="W1" value="3809.7965966530924" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -118,34 +124,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "cidr.known.project.marker": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Standalone Player" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="$USER_HOME$/Documents/HokiPolyBuild\Hokipoly.exe" />
+      <option name="EXE_PATH" value="$PROJECT_DIR$/../../../Hokipoly BUILDS\Hokipoly.exe" />
       <option name="PROGRAM_PARAMETERS" value="" />
       <option name="WORKING_DIRECTORY" value="C:\Users\balu\Documents\HokiPolyBuild" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -155,7 +161,7 @@
       <method v="2" />
     </configuration>
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.2.12f1\Editor\Unity.exe" />
+      <option name="EXE_PATH" value="D:\Unity\6000.2.12f1\Editor\Unity.exe" />
       <option name="PROGRAM_PARAMETERS" value="-projectPath D:\Unity\Projects\Hokipoly -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="D:\Unity\Projects\Hokipoly" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -165,7 +171,7 @@
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.2.12f1\Editor\Unity.exe" />
+      <option name="EXE_PATH" value="D:\Unity\6000.2.12f1\Editor\Unity.exe" />
       <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath D:\Unity\Projects\Hokipoly -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="D:\Unity\Projects\Hokipoly" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -204,6 +210,7 @@
       <workItem from="1794063372266" duration="7233000" />
       <workItem from="1794129199289" duration="2679000" />
       <workItem from="1794160808678" duration="15520000" />
+      <workItem from="1795601830015" duration="9688000" />
     </task>
     <servers />
   </component>

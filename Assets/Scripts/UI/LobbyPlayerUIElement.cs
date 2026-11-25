@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LobbyPlayerUIElement : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class LobbyPlayerUIElement : MonoBehaviour
     
     public TMP_Text readyText;
     public TMP_Text playerNameText;
+    public Image tokenImg;
 
     public void SetReadyText(bool ready)
     {
@@ -26,5 +28,11 @@ public class LobbyPlayerUIElement : MonoBehaviour
     public void SetPlayerNameText(string playerName)
     {
         playerNameText.text = playerName;
+    }
+    
+    public void SetTokenImg(Sprite sprite)
+    {
+        tokenImg.sprite = sprite;
+        tokenImg.enabled = sprite != null;
     }
 }
