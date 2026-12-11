@@ -32,8 +32,8 @@ public static class ServerHandle
         
         player.ready = newReadyState;
         
-        ServerSend.PlayerReady(playerID, player.ready);
-        UIManager.Instance.LobbyUI.PlayerReady(playerID, player.ready);
+        ServerSend.PlayerReady(playerID, newReadyState);
+        UIManager.Instance.LobbyUI.PlayerReady(playerID, newReadyState);
     }
 
     public static void SelectToken(NetPeer sender, NetDataReader reader)

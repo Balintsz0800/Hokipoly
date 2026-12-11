@@ -57,10 +57,7 @@ public class UIManager : MonoBehaviour
 
         currentState = state;
     }
-
-
-
-
+    
     public void SwitchToMainMenu()
     {
         SwitchUIState(UIState.MainMenu);

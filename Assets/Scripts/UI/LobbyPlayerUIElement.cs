@@ -10,19 +10,43 @@ public class LobbyPlayerUIElement : MonoBehaviour
     public TMP_Text readyText;
     public TMP_Text playerNameText;
     public Image tokenImg;
+    
+    public Button readyButton;
+    public TMP_Text readyBtnText;
+    public Image readyBtnImage;
+    
+    private LobbyUIManager lobbyUIManager;
+    
+    private Color NotReadyColor = new Color(0.8f, 0.15f, 0.15f);
+    private Color ReadyColor = new Color(0.15f, 0.65f, 0.25f);
 
+    public void SetupReadyBtn(LobbyUIManager manager, bool isLocalPlayer)
+    {
+        lobbyUIManager = manager;
+
+        if (readyButton == null)
+        {
+            return;
+        }
+        
+        readyButton.interactable = isLocalPlayer;
+
+        if (isLocalPlayer)
+        {
+            readyButton.onClick.AddListener(lobbyUIManager.ToggleReady);
+            Debug.Log("clicked" + id);
+        }
+    }
+    
     public void SetReadyText(bool ready)
     {
-        if(ready)
+        if (readyButton == null || readyBtnText == null || readyBtnImage == null)
         {
-            readyText.color = Color.green;
-            readyText.text = "READY";
+            return;
         }
-        else
-        {
-            readyText.color = Color.red;
-            readyText.text = "NOT READY";
-        }
+
+        readyBtnText.text = ready ? " NOT READY" : "READY";
+        readyBtnImage.color = ready ?  ReadyColor : NotReadyColor;
     }
 
     public void SetPlayerNameText(string playerName)
