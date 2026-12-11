@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,9 +10,7 @@ public class LobbyUIManager : MonoBehaviour
 
     public Transform lobbyPlayersHolder;
     public GameObject lobbyPlayerPrefab;
-
-    public GameObject readyButton;
-    public GameObject unreadyButton;
+    
     public GameObject startButton;
 
     public bool ready;
@@ -19,6 +18,7 @@ public class LobbyUIManager : MonoBehaviour
     [SerializeField] private Button[] tokenButtons;
     [SerializeField] private Sprite[]  tokenSprites;
     public int TokenCount => tokenSprites.Length;
+    
 
     private void Start()
     {
@@ -82,6 +82,9 @@ public class LobbyUIManager : MonoBehaviour
             
             int displayedTokenID = player.tokenID == -1  ? 0 : player.tokenID;
             lobbyPlayerUIElement.SetTokenImg(GetTokenSprite(displayedTokenID));
+
+            bool isLocalPlayer = player.id == NetworkManager.Instance.myId;
+            lobbyPlayerUIElement.SetupReadyBtn(this, isLocalPlayer);
             
             lobbyPlayerUIElements.Add(lobbyPlayerUIElement);
         }
@@ -110,64 +113,94 @@ public class LobbyUIManager : MonoBehaviour
         }
     }
 
-    public void PlayerReady(int playerId, bool ready)
+    public void PlayerReady(int playerId, bool player_ready)
     {
-        LobbyPlayerUIElement element = lobbyPlayerUIElements.Find(x => x.id == playerId);
-        if (element != null) element.SetReadyText(ready);
+        if (PlayerManager.Instance.TryGetPlayer(playerId, out Player player))
+        {
+            player.ready = player_ready;
+        }
         
+        LobbyPlayerUIElement element = lobbyPlayerUIElements.Find(el => el.id == playerId);
+
+        if (element != null)
+        {
+            element.SetReadyText(player_ready);
+        }
+
         if (playerId == NetworkManager.Instance.myId)
-            this.ready = ready;
+        {
+            ready = player_ready;
+            RefreshTokenButtons();
+        }
 
         if (NetworkManager.Instance.isHost)
         {
-            startButton.gameObject.SetActive(EveryoneReady());
+            startButton.SetActive(EveryoneReady());
         }
     }
 
     public void ToggleReady()
     {
+        if (!PlayerManager.Instance.TryGetPlayer(NetworkManager.Instance.myId, out Player player))
+        {
+            return;
+        }
+        
+        Debug.Log("Togled");
+
+        if (!player.ready && player.tokenID < 0)
+        {
+            return;
+        }
+
+        bool newReadyState = !player.ready;
+        
+        player.ready = newReadyState;
+
+        ready = newReadyState;
+        
+        LobbyPlayerUIElement element = lobbyPlayerUIElements.Find(el => el.id == NetworkManager.Instance.myId);
+
+        if (element != null)
+        {
+            element.SetReadyText(newReadyState);
+        }
+        
         if (NetworkManager.Instance.isHost)
         {
-            if (PlayerManager.Instance.TryGetPlayer(NetworkManager.Instance.myId, out Player player))
-            {
-                player.ready = !player.ready;
-                PlayerReady(NetworkManager.Instance.myId, player.ready);
-                ServerSend.PlayerReady(NetworkManager.Instance.myId, player.ready);
-            }
+            ServerSend.PlayerReady(NetworkManager.Instance.myId, newReadyState);
         }
         else
         {
             ClientSend.Ready();
-            ready = !ready;
         }
-        
-        if (ready)
-        {
-            readyButton.SetActive(false);
-            unreadyButton.SetActive(true);
-        }
-        else
-        {
-            readyButton.SetActive(true);
-            unreadyButton.SetActive(false);
-        }
-        
-        
     }
 
     public bool EveryoneReady()
     {
         int playerCount = PlayerManager.Instance.players.Count;
-        int readyPlayerCount = 0;
+
+        if (playerCount == 0)
+        {
+            return false;
+        }
+        
+        HashSet<int> selectedTokens = new HashSet<int>();
         
         foreach (Player player in PlayerManager.Instance.players)
         {
-            if(player.ready) readyPlayerCount++;
+            if (!player.ready || player.tokenID < 0 || player.tokenID >= TokenCount)
+            {
+                return false;
+            }
+
+            if (!selectedTokens.Add(player.tokenID))
+            {
+                return false;
+            }
         }
 
-        if (readyPlayerCount == playerCount) return true;
-
-        return false;
+        return true;
     }
 
     public void StartGame()
