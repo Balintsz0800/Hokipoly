@@ -2,6 +2,15 @@
 
 A Monopoly-like party game you play with friends over LAN (2–6 players). Roll the dice, buy weird places like Grimace shake shop and Touch grass valley, charge your friends rent, and try not to go bankrupt. Last one standing wins.
 
+## How to test
+
+1. Download the 0.1 release
+2. Extract
+3. Run the game
+4. On one instance click host
+5. On the other instance connect to 127.0.0.1
+6. Play!
+
 ## How to play
 
 One person hosts, everyone else joins with their IP. Pick a token, hit Ready, and the host starts the game.
