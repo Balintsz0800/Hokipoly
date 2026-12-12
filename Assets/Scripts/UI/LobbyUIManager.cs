@@ -13,12 +13,11 @@ public class LobbyUIManager : MonoBehaviour
 
     public GameObject startButton;
 
-    public bool ready;
-
     [SerializeField] private Button[] tokenButtons;
     [SerializeField] private Sprite[]  tokenSprites;
     public int TokenCount => tokenSprites.Length;
-
+    
+    public bool ready;
 
     private void Start()
     {
@@ -57,7 +56,7 @@ public class LobbyUIManager : MonoBehaviour
     {
         if (NetworkManager.Instance.isHost)
         {
-            ServerHandle.SelectToken(NetworkManager.Instance.myId, tokenId);
+            ServerHandle.SelectToken(NetworkManager.Instance.myId, tokenId); // now matches (playerID, tokenID)
         }
         else
         {
@@ -79,11 +78,12 @@ public class LobbyUIManager : MonoBehaviour
 
             lobbyPlayerUIElement.id = player.id;
 
+            bool isLocalPlayer = player.id == NetworkManager.Instance.myId;
+            lobbyPlayerUIElement.SetupReadyBtn(this, isLocalPlayer);
+            
             lobbyPlayerUIElement.SetPlayerNameText(player.username);
             lobbyPlayerUIElement.SetReadyText(player.ready);
-            
             lobbyPlayerUIElement.SetTokenImg(GetTokenSprite(player.tokenID));
-
             lobbyPlayerUIElements.Add(lobbyPlayerUIElement);
         }
     }
@@ -136,7 +136,6 @@ public class LobbyUIManager : MonoBehaviour
 
         if (playerId == NetworkManager.Instance.myId)
         {
-            ready = playerReady;
             RefreshTokenButtons();
         }
 
@@ -145,12 +144,27 @@ public class LobbyUIManager : MonoBehaviour
 
     public void ToggleReady()
     {
+        if (!PlayerManager.Instance.TryGetPlayer(NetworkManager.Instance.myId, out Player player))
+        {
+            return;
+        }
+        
+        Debug.Log("Toggled");
+        Debug.Log("Player token ID: " + player.tokenID);
+
+        if (player.tokenID < 0 || player.tokenID >= TokenCount)
+        {
+            return;
+        }
+
         if (NetworkManager.Instance.isHost)
         {
+            Debug.Log("host");
             ServerHandle.ToggleReady(NetworkManager.Instance.myId);
         }
         else
         {
+            Debug.Log("client");
             ClientSend.Ready();
         }
     }
