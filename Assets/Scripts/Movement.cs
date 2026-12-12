@@ -1,88 +1,88 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
 public class Movement : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 2f;
-    [SerializeField] private float rotationSpeed = 10f;
-    [SerializeField] private Transform[] cells;
+    [SerializeField] private float moveSpeed = 10f;     
+    [SerializeField] private float rotationSpeed = 720f;
+    [SerializeField] private float hopHeight = 0.6f;
+    [SerializeField] private float jumpHeight = 4f;
 
-    [SerializeField] private BoardManager boardManager;
-    
-    public bool isMoving = false;
-    public int currentCell = 0;
+    public int playerId = -1;
+    public int currentCell;
+    public bool isMoving;
 
-    public void MoveCells(int amount)
+    private BoardManager board;
+    private Vector3 offset;
+    private float height;
+
+    public void Init(BoardManager boardManager, int id, int startCell, Vector3 tileOffset, float heightAboveTile)
     {
-        if (!isMoving)
-        {
-            StartCoroutine(MoveCellsRoutine(amount));
-        }
+        board = boardManager;
+        playerId = id;
+        offset = tileOffset;
+        height = heightAboveTile;
+        currentCell = startCell;
+
+        transform.position = CellPosition(startCell);
+        transform.rotation = board.GetCell(startCell).rotation;
     }
 
-    public IEnumerator MoveCellsRoutine(int amount)
+    private Vector3 CellPosition(int cell)
     {
+        return board.GetCell(cell).position + offset + Vector3.up * height;
+    }
+
+    public IEnumerator WalkTo(int target, bool backwards)
+    {
+        if (board == null || target == currentCell) yield break;
+
         isMoving = true;
+        int count = board.TileCount;
+        int safety = count;
 
-        for (int i = 0; i < amount; i++)
+        while (currentCell != target && safety-- > 0)
         {
-            currentCell++;
-
-            if (currentCell >= cells.Length)
-            {
-                currentCell = 0;
-            }
-            
-            Transform targetcell = cells[currentCell];
-            Quaternion targetRotation = targetcell.rotation;
-            
-            Vector3 targetPos = new Vector3(targetcell.position.x, transform.position.y, targetcell.position.z);
-
-            while (Vector3.Distance(transform.position, targetPos) > 0.1f)
-            {
-                transform.position = Vector3.MoveTowards(transform.position, targetPos, moveSpeed * Time.deltaTime);
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-                
-                yield return null;
-            }
-            transform.position = targetPos;
-            transform.rotation = targetRotation;
+            int next = backwards ? (currentCell - 1 + count) % count : (currentCell + 1) % count;
+            yield return StepTo(next, hopHeight);
+            currentCell = next;
         }
+
         isMoving = false;
-        boardManager.PlayerLanded(currentCell);
     }
 
-    public void MoveToCell(int targetIndex)
+    public IEnumerator JumpTo(int target)
     {
-        if (!isMoving && targetIndex >= 0 && targetIndex < cells.Length)
-        {
-            StartCoroutine(MoveToCellRoutine(targetIndex));
-        }
-    }
+        if (board == null) yield break;
 
-    private IEnumerator MoveToCellRoutine(int targetIndex)
-    {
         isMoving = true;
-        
-        Transform targetcell = cells[targetIndex];
-        Vector3 targetPos = new Vector3(targetcell.position.x, transform.position.y, targetcell.position.z);
+        yield return StepTo(target, jumpHeight);
+        currentCell = target;
+        isMoving = false;
+    }
 
-        Quaternion targetRotation = targetcell.rotation;
-        
-        while (Vector3.Distance(transform.position, targetPos) > 0.1f)
+    private IEnumerator StepTo(int cell, float arc)
+    {
+        Vector3 start = transform.position;
+        Vector3 end = CellPosition(cell);
+        Quaternion startRot = transform.rotation;
+        Quaternion endRot = board.GetCell(cell).rotation;
+
+        float distance = Vector3.Distance(start, end);
+        float duration = Mathf.Max(0.08f, distance / Mathf.Max(0.01f, moveSpeed));
+        float t = 0f;
+
+        while (t < 1f)
         {
-            transform.position = Vector3.MoveTowards(transform.position, targetPos, moveSpeed * Time.deltaTime);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-                
+            t = Mathf.Min(1f, t + Time.deltaTime / duration);
+            Vector3 pos = Vector3.Lerp(start, end, t);
+            pos.y += Mathf.Sin(t * Mathf.PI) * arc;
+            transform.position = pos;
+            transform.rotation = Quaternion.RotateTowards(startRot, endRot, rotationSpeed * t * duration);
             yield return null;
         }
-        transform.position = targetPos;
-        transform.rotation = targetRotation;
-        
-        currentCell = targetIndex;
-        isMoving = false;
-        
-        boardManager.PlayerLanded(currentCell);
+
+        transform.position = end;
+        transform.rotation = endRot;
     }
 }

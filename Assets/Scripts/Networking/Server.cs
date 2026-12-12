@@ -73,6 +73,17 @@ public class Server
 
         server.SendToAll(writer, deliveryMethod);
     }
+    
+    public void Broadcast(ServerPacketId packetId, Action<NetDataWriter> writeData = null)
+    {
+        NetDataWriter writer = new NetDataWriter();
+
+        writer.Put((ushort)packetId);
+        writeData?.Invoke(writer);
+
+        server.SendToAll(writer, DeliveryMethod.ReliableOrdered);
+        PacketRouter.HandleClientPacket(new NetDataReader(writer.CopyData()));
+    }
 
     public void SendPacketToAllExcept(ServerPacketId packetId, int peerIdExcept, Action<NetDataWriter> writeData, DeliveryMethod deliveryMethod = DeliveryMethod.ReliableOrdered)
     {

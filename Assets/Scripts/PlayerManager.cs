@@ -9,6 +9,12 @@ public class Player
     public int currentCell;
     public int money;
     public int tokenID = -1;
+
+    public bool jailed;
+    public int jailTurns;
+    public int jailCards;
+    public bool bankrupt;
+    public int doublesCount;
 }
 
 public class PlayerManager : MonoBehaviour

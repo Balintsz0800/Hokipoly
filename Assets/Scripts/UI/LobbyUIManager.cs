@@ -57,7 +57,7 @@ public class LobbyUIManager : MonoBehaviour
     {
         if (NetworkManager.Instance.isHost)
         {
-            ServerHandle.SelectToken(NetworkManager.Instance.myId, tokenId); // now matches (playerID, tokenID)
+            ServerHandle.SelectToken(NetworkManager.Instance.myId, tokenId);
         }
         else
         {

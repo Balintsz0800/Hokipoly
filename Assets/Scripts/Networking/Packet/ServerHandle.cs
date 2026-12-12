@@ -1,18 +1,15 @@
 using LiteNetLib;
 using LiteNetLib.Utils;
-using UnityEngine;
 
 public static class ServerHandle
 {
     public static void Username(NetPeer sender, NetDataReader reader)
     {
         string username = reader.GetString();
+        int playerId = sender.Id;
 
-        // FIX: tell the client its own id before any PlayerJoined packets
-        // (same reliable-ordered channel, so it arrives first).
-        ServerSend.Id(sender.Id);
-
-        NetworkManager.Instance.OnPlayerJoined(sender.Id, username);
+        ServerSend.Id(playerId);
+        NetworkManager.Instance.OnPlayerJoined(playerId, username);
     }
 
     public static void Ready(NetPeer sender, NetDataReader reader)
@@ -20,36 +17,42 @@ public static class ServerHandle
         ToggleReady(sender.Id);
     }
 
-    // FIX: public so the host's own Ready button can use the same authoritative path.
     public static void ToggleReady(int playerID)
     {
+        if (ServerGame.Current != null)
+        {
+            return;
+        }
+
         if (!PlayerManager.Instance.TryGetPlayer(playerID, out Player player))
         {
             return;
         }
 
-        bool newReadyState = !player.ready;
-
-        if (newReadyState && player.tokenID < 0)
+        if (!player.ready && player.tokenID < 0)
         {
             return;
         }
 
-        player.ready = newReadyState;
+        player.ready = !player.ready;
 
-        ServerSend.PlayerReady(playerID, newReadyState);
-        UIManager.Instance.LobbyUI.PlayerReady(playerID, newReadyState); // also re-checks the Start button
+        ServerSend.PlayerReady(playerID, player.ready);
+        UIManager.Instance.LobbyUI.PlayerReady(playerID, player.ready);
     }
 
     public static void SelectToken(NetPeer sender, NetDataReader reader)
     {
-        int tokenID = reader.GetInt();
-        SelectToken(sender.Id, tokenID);
+        int tokenId = reader.GetInt();
+        SelectToken(sender.Id, tokenId);
     }
 
-    // FIX: parameter order was (tokenID, playerID) while every caller passes (playerID, tokenID).
     public static void SelectToken(int playerID, int tokenID)
     {
+        if (ServerGame.Current != null)
+        {
+            return;
+        }
+
         if (!PlayerManager.Instance.TryGetPlayer(playerID, out Player player))
         {
             return;
@@ -60,7 +63,9 @@ public static class ServerHandle
             return;
         }
 
-        if (tokenID < 0 || tokenID >= UIManager.Instance.LobbyUI.TokenCount)
+        var lobby = UIManager.Instance.LobbyUI;
+
+        if (tokenID < 0 || tokenID >= lobby.TokenCount)
         {
             return;
         }
@@ -73,11 +78,38 @@ public static class ServerHandle
         player.tokenID = tokenID;
 
         ServerSend.PlayerTokenSelected(playerID, tokenID);
-        UIManager.Instance.LobbyUI.RefreshLobbyUI();
+        lobby.RefreshLobbyUI();
     }
 
     public static void Roll(NetPeer sender, NetDataReader reader)
     {
-        Debug.Log($"Player{sender.Id} rolled");
+        ServerGame.Current?.OnRoll(sender.Id);
+    }
+
+    public static void BuyDecision(NetPeer sender, NetDataReader reader)
+    {
+        bool buy = reader.GetBool();
+        ServerGame.Current?.OnBuyDecision(sender.Id, buy);
+    }
+
+    public static void EndTurn(NetPeer sender, NetDataReader reader)
+    {
+        ServerGame.Current?.OnEndTurn(sender.Id);
+    }
+
+    public static void PayJail(NetPeer sender, NetDataReader reader)
+    {
+        ServerGame.Current?.OnPayJail(sender.Id);
+    }
+
+    public static void UseJailCard(NetPeer sender, NetDataReader reader)
+    {
+        ServerGame.Current?.OnUseJailCard(sender.Id);
+    }
+
+    public static void FinderSelect(NetPeer sender, NetDataReader reader)
+    {
+        int tileIndex = reader.GetUShort();
+        ServerGame.Current?.OnFinderSelect(sender.Id, tileIndex);
     }
 }

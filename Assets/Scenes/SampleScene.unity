@@ -1166,8 +1166,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 5
   highLight: {fileID: 1822943972}
+  displayName: Card
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &88175534
 Transform:
   m_ObjectHideFlags: 0
@@ -1653,8 +1659,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 7
   highLight: {fileID: 372728596}
+  displayName: Party fee
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 100
+  ownerMarker: {fileID: 0}
 --- !u!4 &133975950
 Transform:
   m_ObjectHideFlags: 0
@@ -2215,8 +2227,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 6
   highLight: {fileID: 1727742015}
+  displayName: Bank
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &157034253
 Transform:
   m_ObjectHideFlags: 0
@@ -2444,6 +2462,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 3
   highLight: {fileID: 1197843825}
+  displayName: Finder
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!114 &211368153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2529,6 +2553,7 @@ MonoBehaviour:
   moneyText: {fileID: 529569071}
   yourTurn: {fileID: 0}
   TokenImg: {fileID: 0}
+  statusText: {fileID: 0}
 --- !u!114 &216439781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3069,8 +3094,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 5
   highLight: {fileID: 1740077016}
+  displayName: Card
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &263938140
 Transform:
   m_ObjectHideFlags: 0
@@ -3547,6 +3578,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 1807299677}
+  displayName: Lovity's house
+  price: 140
+  rent: 30
+  colorGroup: 2
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &316083910
 Transform:
   m_ObjectHideFlags: 0
@@ -3954,6 +3991,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 221598163}
+  displayName: Grimace shake shop
+  price: 290
+  rent: 60
+  colorGroup: 4
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &345349135
 Transform:
   m_ObjectHideFlags: 0
@@ -5063,7 +5106,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 793fecf5937af8c4da1bde9722d4167b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardManager
-  movement: {fileID: 1077033787}
   boardTiles:
   - {fileID: 1070039392}
   - {fileID: 1267910572}
@@ -5086,25 +5128,25 @@ MonoBehaviour:
   - {fileID: 263938139}
   - {fileID: 1542532642}
   - {fileID: 157034252}
-  - {fileID: 1343074292}
-  - {fileID: 1549165513}
-  - {fileID: 1072381302}
-  - {fileID: 437352251}
-  - {fileID: 1669145330}
-  - {fileID: 938971711}
-  - {fileID: 612026947}
-  - {fileID: 992685379}
   - {fileID: 345349134}
+  - {fileID: 992685379}
+  - {fileID: 612026947}
+  - {fileID: 938971711}
+  - {fileID: 1669145330}
+  - {fileID: 437352251}
+  - {fileID: 1072381302}
+  - {fileID: 1549165513}
+  - {fileID: 1343074292}
   - {fileID: 211368152}
-  - {fileID: 903191950}
-  - {fileID: 1755603561}
-  - {fileID: 88175533}
-  - {fileID: 1348366274}
-  - {fileID: 1620124616}
-  - {fileID: 1055308847}
-  - {fileID: 1057888338}
-  - {fileID: 1144480312}
   - {fileID: 1832438689}
+  - {fileID: 1144480312}
+  - {fileID: 1057888338}
+  - {fileID: 1055308847}
+  - {fileID: 1620124616}
+  - {fileID: 1348366274}
+  - {fileID: 88175533}
+  - {fileID: 1755603561}
+  - {fileID: 903191950}
 --- !u!4 &395613423
 Transform:
   m_ObjectHideFlags: 0
@@ -5713,6 +5755,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 293364041}
+  displayName: Chica's airport
+  price: 370
+  rent: 75
+  colorGroup: 5
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &437352252
 Transform:
   m_ObjectHideFlags: 0
@@ -7408,6 +7456,7 @@ MonoBehaviour:
   moneyText: {fileID: 1195042982}
   yourTurn: {fileID: 0}
   TokenImg: {fileID: 0}
+  statusText: {fileID: 0}
 --- !u!114 &492173792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8036,8 +8085,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 5
   highLight: {fileID: 1151679272}
+  displayName: Card
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &529027537
 Transform:
   m_ObjectHideFlags: 0
@@ -8967,8 +9022,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 5
   highLight: {fileID: 473389117}
+  displayName: Card
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &612026948
 Transform:
   m_ObjectHideFlags: 0
@@ -9152,6 +9213,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 1029568455}
+  displayName: Huss Valley
+  price: 110
+  rent: 20
+  colorGroup: 1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &655957655
 Transform:
   m_ObjectHideFlags: 0
@@ -9227,6 +9294,7 @@ MonoBehaviour:
   moneyText: {fileID: 634673184}
   yourTurn: {fileID: 0}
   TokenImg: {fileID: 0}
+  statusText: {fileID: 0}
 --- !u!114 &672857411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12439,6 +12507,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 990336338}
+  displayName: Phonk Country
+  price: 675
+  rent: 135
+  colorGroup: 7
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &903191951
 Transform:
   m_ObjectHideFlags: 0
@@ -12749,6 +12823,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 1440019707}
+  displayName: Bonnie's accommodation
+  price: 340
+  rent: 70
+  colorGroup: 4
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &938971712
 Transform:
   m_ObjectHideFlags: 0
@@ -12857,67 +12937,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 949356191}
   m_CullTransparentMesh: 1
---- !u!1001 &959231131
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1086658987921359691, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_Name
-      value: cilinder
-      objectReference: {fileID: 0}
-    - target: {fileID: 1086658987921359691, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9218458771297960476, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1.24
-      objectReference: {fileID: 0}
-    - target: {fileID: 9218458771297960476, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -15.81
-      objectReference: {fileID: 0}
-    - target: {fileID: 9218458771297960476, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 9218458771297960476, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9218458771297960476, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9218458771297960476, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9218458771297960476, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9218458771297960476, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9218458771297960476, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9218458771297960476, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
 --- !u!1 &990336338
 GameObject:
   m_ObjectHideFlags: 0
@@ -13074,6 +13093,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 2125589955}
+  displayName: Montagem batchi concert
+  price: 315
+  rent: 65
+  colorGroup: 4
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &992685380
 Transform:
   m_ObjectHideFlags: 0
@@ -13302,6 +13327,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 1730717946}
+  displayName: 67's house
+  price: 180
+  rent: 35
+  colorGroup: 2
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1005979148
 Transform:
   m_ObjectHideFlags: 0
@@ -13791,6 +13822,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 1094670564}
+  displayName: Cruelity's mansion
+  price: 520
+  rent: 105
+  colorGroup: 6
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1055308848
 Transform:
   m_ObjectHideFlags: 0
@@ -13838,8 +13875,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 5
   highLight: {fileID: 348173474}
+  displayName: Card
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1057888339
 Transform:
   m_ObjectHideFlags: 0
@@ -14021,8 +14064,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 4
   highLight: {fileID: 62279319}
+  displayName: Start
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1070039393
 Transform:
   m_ObjectHideFlags: 0
@@ -14117,6 +14166,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 898366367}
+  displayName: Suncream shop
+  price: 395
+  rent: 80
+  colorGroup: 5
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1072381303
 Transform:
   m_ObjectHideFlags: 0
@@ -14192,6 +14247,7 @@ MonoBehaviour:
   moneyText: {fileID: 1348320671}
   yourTurn: {fileID: 0}
   TokenImg: {fileID: 0}
+  statusText: {fileID: 0}
 --- !u!114 &1073646898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14230,187 +14286,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1073646895}
   m_CullTransparentMesh: 1
---- !u!1001 &1077033785
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 681172636218456463, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_Name
-      value: car
-      objectReference: {fileID: 0}
-    - target: {fileID: 681172636218456463, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3873087949531538454, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 3.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 3873087949531538454, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -15.59
-      objectReference: {fileID: 0}
-    - target: {fileID: 3873087949531538454, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3873087949531538454, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3873087949531538454, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3873087949531538454, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3873087949531538454, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3873087949531538454, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3873087949531538454, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3873087949531538454, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 681172636218456463, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1077033789}
-    - targetCorrespondingSourceObject: {fileID: 681172636218456463, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1077033788}
-    - targetCorrespondingSourceObject: {fileID: 681172636218456463, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1077033787}
-  m_SourcePrefab: {fileID: 100100000, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
---- !u!1 &1077033786 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 681172636218456463, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
-  m_PrefabInstance: {fileID: 1077033785}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1077033787
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1077033786}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90ccb4b357800d445af40fd8bdb6d7a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Movement
-  moveSpeed: 10
-  rotationSpeed: 10
-  cells:
-  - {fileID: 1070039393}
-  - {fileID: 1267910573}
-  - {fileID: 2077811390}
-  - {fileID: 529027537}
-  - {fileID: 1655952350}
-  - {fileID: 1913990249}
-  - {fileID: 1327907084}
-  - {fileID: 655957655}
-  - {fileID: 1372349788}
-  - {fileID: 2107439179}
-  - {fileID: 1965991031}
-  - {fileID: 316083910}
-  - {fileID: 1519506267}
-  - {fileID: 1938903248}
-  - {fileID: 1005979148}
-  - {fileID: 133975950}
-  - {fileID: 1086556215}
-  - {fileID: 1216029740}
-  - {fileID: 263938140}
-  - {fileID: 1542532643}
-  - {fileID: 157034253}
-  - {fileID: 1343074293}
-  - {fileID: 1549165514}
-  - {fileID: 1072381303}
-  - {fileID: 437352252}
-  - {fileID: 1669145331}
-  - {fileID: 938971712}
-  - {fileID: 612026948}
-  - {fileID: 992685380}
-  - {fileID: 345349135}
-  - {fileID: 211368154}
-  - {fileID: 903191951}
-  - {fileID: 1755603562}
-  - {fileID: 88175534}
-  - {fileID: 1348366275}
-  - {fileID: 1620124617}
-  - {fileID: 1055308848}
-  - {fileID: 1057888339}
-  - {fileID: 1144480313}
-  - {fileID: 1832438690}
-  boardManager: {fileID: 395613422}
-  isMoving: 0
-  currentCell: 0
---- !u!65 &1077033788
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1077033786}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.0188103, y: 4.6819186, z: 2.1721077}
-  m_Center: {x: -0.0013401507, y: 0.42105526, z: -0.042078257}
---- !u!54 &1077033789
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1077033786}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &1086556213
 GameObject:
   m_ObjectHideFlags: 0
@@ -14442,6 +14317,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 346985290}
+  displayName: Montagem tomada concert
+  price: 220
+  rent: 45
+  colorGroup: 3
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1086556215
 Transform:
   m_ObjectHideFlags: 0
@@ -14752,6 +14633,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 361592908}
+  displayName: Montagem Uranium concert
+  price: 490
+  rent: 100
+  colorGroup: 6
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1144480313
 Transform:
   m_ObjectHideFlags: 0
@@ -15681,6 +15568,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 447316344}
+  displayName: Aura farmer's beach
+  price: 240
+  rent: 50
+  colorGroup: 3
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1216029740
 Transform:
   m_ObjectHideFlags: 0
@@ -16159,9 +16052,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4f0bcf3a5049a3aa33338563d1758e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameUIManager
-  rollButton: {fileID: 81210996}
   playerHolder: {fileID: 842752864}
-  idk: {fileID: 1067575708}
+  rollButton: {fileID: 81210996}
+  endTurnButton: {fileID: 0}
+  buyPanel: {fileID: 0}
+  buyText: {fileID: 0}
+  buyButton: {fileID: 0}
+  jailPanel: {fileID: 0}
+  jailText: {fileID: 0}
+  jailPayButton: {fileID: 0}
+  jailCardButton: {fileID: 0}
+  statusText: {fileID: 1067575708}
+  logText: {fileID: 1067575708}
+  logLines: 6
+  gameOverPanel: {fileID: 0}
+  gameOverText: {fileID: 0}
 --- !u!1 &1267163120
 GameObject:
   m_ObjectHideFlags: 0
@@ -16245,6 +16150,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 382331540}
+  displayName: Playground
+  price: 60
+  rent: 10
+  colorGroup: 0
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1267910573
 Transform:
   m_ObjectHideFlags: 0
@@ -17118,6 +17029,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 2104630603}
+  displayName: Small grocery
+  price: 100
+  rent: 20
+  colorGroup: 1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1327907084
 Transform:
   m_ObjectHideFlags: 0
@@ -17303,6 +17220,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 912997598}
+  displayName: Verity's mansion
+  price: 420
+  rent: 85
+  colorGroup: 5
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1343074293
 Transform:
   m_ObjectHideFlags: 0
@@ -17488,6 +17411,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 1532149577}
+  displayName: Lord verity's domain
+  price: 575
+  rent: 115
+  colorGroup: 7
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1348366275
 Transform:
   m_ObjectHideFlags: 0
@@ -18087,8 +18016,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 5
   highLight: {fileID: 1363242507}
+  displayName: Card
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1372349788
 Transform:
   m_ObjectHideFlags: 0
@@ -18401,6 +18336,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   dicePrefab: {fileID: 8824589066377924213, guid: 5c8e3d6f99707f14aa54b1824629b031, type: 3}
   diceSpawn: {fileID: 721964154}
+  diceSpacing: 1.5
+  diceTimeout: 6
+  board: {fileID: 395613422}
+  finder: {fileID: 1524042680}
+  tokenPrefabs:
+  - {fileID: 681172636218456463, guid: 217f931f6eecf944bbc03d3efce52730, type: 3}
+  - {fileID: 1086658987921359691, guid: 8b839151c294d4f4da3c25a987a855de, type: 3}
+  tokenHeight: 0.5
+  tokenSpread: 0.9
 --- !u!1 &1466220100
 GameObject:
   m_ObjectHideFlags: 0
@@ -18710,6 +18654,7 @@ MonoBehaviour:
   moneyText: {fileID: 748372617}
   yourTurn: {fileID: 0}
   TokenImg: {fileID: 0}
+  statusText: {fileID: 0}
 --- !u!1 &1500873880
 GameObject:
   m_ObjectHideFlags: 0
@@ -18875,8 +18820,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 5
   highLight: {fileID: 1373395262}
+  displayName: Card
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1519506267
 Transform:
   m_ObjectHideFlags: 0
@@ -18958,6 +18909,50 @@ MonoBehaviour:
   tokenSprites:
   - {fileID: -1810712094, guid: 81bd46e3571527b4aa46e0579d92cef4, type: 3}
   - {fileID: -2032217889, guid: 4fdffd73f66d1404cabdb7329c0ee65a, type: 3}
+--- !u!1 &1524042678
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1524042679}
+  - component: {fileID: 1524042680}
+  m_Layer: 0
+  m_Name: Finder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1524042679
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524042678}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 866.60645, y: 407.68835, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1524042680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524042678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c9ad51c1f009a848940a48d1b504814, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Finder
 --- !u!1 &1525137821
 GameObject:
   m_ObjectHideFlags: 0
@@ -19271,6 +19266,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 1723758386}
+  displayName: Mango island
+  price: 260
+  rent: 50
+  colorGroup: 3
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1542532643
 Transform:
   m_ObjectHideFlags: 0
@@ -19456,6 +19457,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 3
   highLight: {fileID: 1307534824}
+  displayName: Finder
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1549165514
 Transform:
   m_ObjectHideFlags: 0
@@ -20440,8 +20447,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 7
   highLight: {fileID: 798128884}
+  displayName: Luxury tax
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 150
+  ownerMarker: {fileID: 0}
 --- !u!4 &1620124617
 Transform:
   m_ObjectHideFlags: 0
@@ -20847,6 +20860,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 526446379}
+  displayName: Folk Valley
+  price: 80
+  rent: 15
+  colorGroup: 0
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1655952350
 Transform:
   m_ObjectHideFlags: 0
@@ -20938,8 +20957,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 8
   highLight: {fileID: 287818317}
+  displayName: Go to jail
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1669145331
 Transform:
   m_ObjectHideFlags: 0
@@ -21558,6 +21583,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 1269247162}
+  displayName: Falsity's castle
+  price: 625
+  rent: 125
+  colorGroup: 7
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1755603562
 Transform:
   m_ObjectHideFlags: 0
@@ -22967,6 +22998,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 837560682}
+  displayName: Touch grass valley
+  price: 460
+  rent: 90
+  colorGroup: 6
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1832438690
 Transform:
   m_ObjectHideFlags: 0
@@ -24180,8 +24217,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 7
   highLight: {fileID: 488076518}
+  displayName: Income tax
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 200
+  ownerMarker: {fileID: 0}
 --- !u!4 &1913990249
 Transform:
   m_ObjectHideFlags: 0
@@ -24229,6 +24272,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 376761763}
+  displayName: No Batidao concert
+  price: 160
+  rent: 30
+  colorGroup: 2
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1938903248
 Transform:
   m_ObjectHideFlags: 0
@@ -24507,8 +24556,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11dfe4cef1b571842aa809ad46bd52bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
-  tileType: 0
+  tileType: 2
   highLight: {fileID: 569487369}
+  displayName: Jail
+  price: 0
+  rent: 0
+  colorGroup: -1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &1965991031
 Transform:
   m_ObjectHideFlags: 0
@@ -24761,6 +24816,7 @@ MonoBehaviour:
   moneyText: {fileID: 447967889}
   yourTurn: {fileID: 0}
   TokenImg: {fileID: 0}
+  statusText: {fileID: 0}
 --- !u!114 &1999605931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25592,6 +25648,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 126483618}
+  displayName: Ice cream truck
+  price: 70
+  rent: 15
+  colorGroup: 0
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &2077811390
 Transform:
   m_ObjectHideFlags: 0
@@ -25766,6 +25828,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardTile
   tileType: 0
   highLight: {fileID: 1469545809}
+  displayName: Pearl's House
+  price: 120
+  rent: 25
+  colorGroup: 1
+  taxAmount: 0
+  ownerMarker: {fileID: 0}
 --- !u!4 &2107439179
 Transform:
   m_ObjectHideFlags: 0
@@ -26234,7 +26302,6 @@ SceneRoots:
   - {fileID: 428097664}
   - {fileID: 1231573319}
   - {fileID: 1554514163}
-  - {fileID: 1077033785}
-  - {fileID: 959231131}
   - {fileID: 1447203233}
   - {fileID: 721964154}
+  - {fileID: 1524042679}

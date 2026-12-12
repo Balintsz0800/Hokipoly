@@ -5,9 +5,8 @@ public static class ClientHandle
     public static void Id(NetDataReader reader)
     {
         int playerId = reader.GetUShort();
-        NetworkManager.Instance.myId = playerId;
 
-        // FIX: rebuild so the correct row's Ready button becomes the local one.
+        NetworkManager.Instance.myId = playerId;
         UIManager.Instance.LobbyUI.RefreshLobbyUI();
     }
 
@@ -15,16 +14,15 @@ public static class ClientHandle
     {
         int playerId = reader.GetUShort();
         string username = reader.GetString();
-        int tokenID = reader.GetInt();
+        int tokenId = reader.GetInt();
         bool ready = reader.GetBool();
 
-        NetworkManager.Instance.OnPlayerJoined(playerId, username, tokenID, ready);
+        NetworkManager.Instance.OnPlayerJoined(playerId, username, tokenId, ready);
     }
 
     public static void PlayerLeft(NetDataReader reader)
     {
         int playerId = reader.GetUShort();
-
         NetworkManager.Instance.OnPlayerLeft(playerId);
     }
 
@@ -39,12 +37,11 @@ public static class ClientHandle
     public static void PlayerTokenSelected(NetDataReader reader)
     {
         int playerId = reader.GetUShort();
-        int tokenID = reader.GetInt();
+        int tokenId = reader.GetInt();
 
-        // FIX: the token was read but never stored, so clients stayed at -1 and could never ready.
         if (PlayerManager.Instance.TryGetPlayer(playerId, out Player player))
         {
-            player.tokenID = tokenID;
+            player.tokenID = tokenId;
         }
 
         UIManager.Instance.LobbyUI.RefreshLobbyUI();
@@ -52,7 +49,7 @@ public static class ClientHandle
 
     public static void StartGame(NetDataReader reader)
     {
-        UIManager.Instance.SwitchUIState(UIState.Game);
+        GameManager.Instance.OnGameStarted();
     }
 
     public static void PlayerTurn(NetDataReader reader)
@@ -65,7 +62,14 @@ public static class ClientHandle
     {
         int playerId = reader.GetUShort();
         int cell = reader.GetUShort();
-        if (PlayerManager.Instance.TryGetPlayer(playerId, out Player player)) player.currentCell = cell;
+        MoveMode mode = (MoveMode)reader.GetByte();
+
+        if (PlayerManager.Instance.TryGetPlayer(playerId, out Player player))
+        {
+            player.currentCell = cell;
+        }
+
+        GameManager.Instance.OnMovePlayer(playerId, cell, mode);
     }
 
     public static void UpdateMoney(NetDataReader reader)
@@ -77,6 +81,64 @@ public static class ClientHandle
         {
             player.money = money;
         }
-        UIManager.Instance.GameUI.UpdateMoney(playerId, money);
+
+        GameManager.Instance.OnMoneyChanged(playerId, money);
+    }
+
+    public static void DiceRolled(NetDataReader reader)
+    {
+        int playerId = reader.GetUShort();
+        int die1 = reader.GetByte();
+        int die2 = reader.GetByte();
+
+        GameManager.Instance.OnDiceRolled(playerId, die1, die2);
+    }
+
+    public static void TurnPhaseChanged(NetDataReader reader)
+    {
+        int playerId = reader.GetUShort();
+        TurnPhase phase = (TurnPhase)reader.GetByte();
+        int phaseArgument = reader.GetInt();
+
+        GameManager.Instance.OnTurnPhase(playerId, phase, phaseArgument);
+    }
+
+    public static void PropertyOwner(NetDataReader reader)
+    {
+        int tileIndex = reader.GetUShort();
+        int ownerId = reader.GetInt();
+
+        GameManager.Instance.OnPropertyOwner(tileIndex, ownerId);
+    }
+
+    public static void PlayerStatus(NetDataReader reader)
+    {
+        int playerId = reader.GetUShort();
+        bool jailed = reader.GetBool();
+        int jailTurns = reader.GetByte();
+        int jailCards = reader.GetByte();
+        bool bankrupt = reader.GetBool();
+
+        if (PlayerManager.Instance.TryGetPlayer(playerId, out Player player))
+        {
+            player.jailed = jailed;
+            player.jailTurns = jailTurns;
+            player.jailCards = jailCards;
+            player.bankrupt = bankrupt;
+        }
+
+        GameManager.Instance.OnPlayerStatus(playerId);
+    }
+
+    public static void GameMessage(NetDataReader reader)
+    {
+        string message = reader.GetString();
+        GameManager.Instance.OnGameMessage(message);
+    }
+
+    public static void GameOver(NetDataReader reader)
+    {
+        int winnerId = reader.GetInt();
+        GameManager.Instance.OnGameOver(winnerId);
     }
 }

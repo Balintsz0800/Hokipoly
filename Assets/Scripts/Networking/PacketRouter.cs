@@ -68,6 +68,24 @@ public static class PacketRouter
             Debug.LogException(exception);
         }
     }
+    
+    public static void HandleClientPacket(NetDataReader reader)
+    {
+        try
+        {
+            if (!IsPacketValid(reader)) return;
+
+            ushort packetId = reader.GetUShort();
+
+            if (!TryGetClientHandler(packetId, out ClientPacketHandler callback)) return;
+
+            callback(reader);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception);
+        }
+    }
 
     public static bool TryGetClientHandler(ushort packetId, out ClientPacketHandler callback)
     {
@@ -75,6 +93,10 @@ public static class PacketRouter
     }
 
     public static bool IsPacketValid(NetPacketReader reader)
+    {
+        return reader.AvailableBytes >= HeaderSize;
+    }
+    public static bool IsPacketValid(NetDataReader reader)
     {
         return reader.AvailableBytes >= HeaderSize;
     }
