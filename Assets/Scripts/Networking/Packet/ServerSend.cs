@@ -58,12 +58,11 @@ public static class ServerSend
 
     public static void StartGame()
     {
-        Server.SendPacketToAll(ServerPacketId.StartGame);
+        Server.Broadcast(ServerPacketId.StartGame);
     }
-
     public static void PlayerTurn(int playerId)
     {
-        Server.SendPacketToAll(ServerPacketId.PlayerTurn, writer => writer.Put((ushort)playerId));
+        Server.Broadcast(ServerPacketId.PlayerTurn, w => w.Put((ushort)playerId));
     }
 
     public static void MovePlayer(int playerId, int cell, MoveMode mode)

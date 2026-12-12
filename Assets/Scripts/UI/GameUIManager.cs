@@ -22,9 +22,6 @@ public class GameUIManager : MonoBehaviour
     
     [FormerlySerializedAs("idk")]
     [SerializeField] private TMP_Text statusText;
-
-    [SerializeField] private TMP_Text logText;
-    [SerializeField] private int logLines = 6;
     
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private TMP_Text gameOverText;
@@ -150,17 +147,8 @@ public class GameUIManager : MonoBehaviour
     public void ShowMessage(string text, bool log = true)
     {
         if (statusText != null) statusText.text = text;
-        if (log) AddToLog(text);
     }
-
-    private void AddToLog(string text)
-    {
-        if (logText == null) return;
-
-        logEntries.Enqueue(text);
-        while (logEntries.Count > Mathf.Max(1, logLines)) logEntries.Dequeue();
-        logText.text = string.Join("\n", logEntries);
-    }
+    
     
     public void Rolandice() => OnRollClicked();
 
@@ -199,6 +187,7 @@ public class GameUIManager : MonoBehaviour
         HideControls();
         GameActions.UseJailCard();
     }
+
 
     public void OnLeaveGameClicked()
     {

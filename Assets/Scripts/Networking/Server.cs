@@ -43,11 +43,16 @@ public class Server
         PacketRouter.RegisterServerPacket((ushort)ClientPacketId.Ready, ServerHandle.Ready);
         PacketRouter.RegisterServerPacket((ushort)ClientPacketId.Roll, ServerHandle.Roll);
         PacketRouter.RegisterServerPacket((ushort)ClientPacketId.SelectToken, ServerHandle.SelectToken);
+        PacketRouter.RegisterServerPacket((ushort)ClientPacketId.BuyDecision, ServerHandle.BuyDecision);
+        PacketRouter.RegisterServerPacket((ushort)ClientPacketId.EndTurn, ServerHandle.EndTurn);
+        PacketRouter.RegisterServerPacket((ushort)ClientPacketId.PayJail, ServerHandle.PayJail);
+        PacketRouter.RegisterServerPacket((ushort)ClientPacketId.UseJailCard, ServerHandle.UseJailCard);
+        PacketRouter.RegisterServerPacket((ushort)ClientPacketId.FinderSelect, ServerHandle.FinderSelect);
     }
 
     private void OnConnectionRequest(ConnectionRequest request)
     {
-        if (server.ConnectedPeersCount < 6)
+        if (server.ConnectedPeersCount < 5)
             request.AcceptIfKey("a");
         else
             request.Reject();
@@ -55,6 +60,7 @@ public class Server
 
     private void OnPeerDisconnected(NetPeer peer, DisconnectInfo disconnectInfo)
     {
+        ServerGame.Current?.OnPlayerLeft(peer.Id);
         NetworkManager.Instance.OnPlayerLeft(peer.Id);
         ServerSend.PlayerLeft(peer.Id);
     }

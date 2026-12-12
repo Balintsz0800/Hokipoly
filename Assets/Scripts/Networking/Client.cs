@@ -57,7 +57,7 @@ public class Client
         NetworkManager.Instance.Disconnect();
     }
 
-    private static void RegisterPackets()
+    public static void RegisterPackets()
     {
         PacketRouter.RegisterClientPacket((ushort)ServerPacketId.Id, ClientHandle.Id);
         PacketRouter.RegisterClientPacket((ushort)ServerPacketId.PlayerJoined, ClientHandle.PlayerJoined);
@@ -68,6 +68,12 @@ public class Client
         PacketRouter.RegisterClientPacket((ushort)ServerPacketId.PlayerTurn, ClientHandle.PlayerTurn);
         PacketRouter.RegisterClientPacket((ushort)ServerPacketId.UpdateMoney, ClientHandle.UpdateMoney);
         PacketRouter.RegisterClientPacket((ushort)ServerPacketId.MovePlayer, ClientHandle.MovePlayer);
+        PacketRouter.RegisterClientPacket((ushort)ServerPacketId.DiceRolled, ClientHandle.DiceRolled);
+        PacketRouter.RegisterClientPacket((ushort)ServerPacketId.TurnPhase, ClientHandle.TurnPhaseChanged);
+        PacketRouter.RegisterClientPacket((ushort)ServerPacketId.PropertyOwner, ClientHandle.PropertyOwner);
+        PacketRouter.RegisterClientPacket((ushort)ServerPacketId.PlayerStatus, ClientHandle.PlayerStatus);
+        PacketRouter.RegisterClientPacket((ushort)ServerPacketId.GameMessage, ClientHandle.GameMessage);
+        PacketRouter.RegisterClientPacket((ushort)ServerPacketId.GameOver, ClientHandle.GameOver);
     }
 
     private static void OnNetworkReceive(NetPeer peer, NetPacketReader reader, byte channel, DeliveryMethod deliveryMethod)

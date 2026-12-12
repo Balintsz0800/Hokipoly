@@ -53,7 +53,7 @@ public class NetworkManager : MonoBehaviour
     {
         Server = new Server(6700);
         isHost = true;
-        
+        global::Client.RegisterPackets();
         OnServerStarted();
     }
 
