@@ -8,12 +8,7 @@ public class BoardManager : MonoBehaviour
     public BoardTile[] BoardTiles => boardTiles;
     public int TileCount => boardTiles != null ? boardTiles.Length : 0;
     public float TileSpacing { get; private set; } = 4f;
-
-    private void Awake()
-    {
-        ValidateBoard();
-    }
-
+    
     public BoardTile GetTile(int index)
     {
         return boardTiles[index];
@@ -83,59 +78,6 @@ public class BoardManager : MonoBehaviour
             {
                 tile.SetHighLight(highlighted);
             }
-        }
-    }
-
-    private void ValidateBoard()
-    {
-        if (TileCount < 2)
-        {
-            Debug.LogError("BoardManager: no tiles assigned.");
-            return;
-        }
-
-        List<float> gaps = new List<float>();
-
-        for (int i = 0; i < TileCount; i++)
-        {
-            int nextIndex = (i + 1) % TileCount;
-
-            Vector3 currentPosition = boardTiles[i].transform.position;
-            Vector3 nextPosition = boardTiles[nextIndex].transform.position;
-
-            gaps.Add(Vector3.Distance(currentPosition, nextPosition));
-        }
-
-        List<float> sortedGaps = new List<float>(gaps);
-        sortedGaps.Sort();
-
-        TileSpacing = sortedGaps[sortedGaps.Count / 2];
-
-        for (int i = 0; i < gaps.Count; i++)
-        {
-            if (gaps[i] > TileSpacing * 1.8f)
-            {
-                int nextIndex = (i + 1) % TileCount;
-
-                Debug.LogError($"Tiles {i} and {nextIndex} are {gaps[i]:0.0} units apart. Use 'Sort Tiles Along Path' and save the scene.");
-                break;
-            }
-        }
-
-        bool hasPricedTile = false;
-
-        foreach (BoardTile tile in boardTiles)
-        {
-            if (tile.Price > 0)
-            {
-                hasPricedTile = true;
-                break;
-            }
-        }
-
-        if (!hasPricedTile)
-        {
-            Debug.LogWarning("No tile has a price. Use 'Apply Default Hokipoly Board' and save the scene.");
         }
     }
 }
