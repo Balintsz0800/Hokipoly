@@ -10,15 +10,15 @@ public class LobbyUIManager : MonoBehaviour
 
     public Transform lobbyPlayersHolder;
     public GameObject lobbyPlayerPrefab;
-    
+
     public GameObject startButton;
 
     public bool ready;
-    
+
     [SerializeField] private Button[] tokenButtons;
     [SerializeField] private Sprite[]  tokenSprites;
     public int TokenCount => tokenSprites.Length;
-    
+
 
     private void Start()
     {
@@ -28,7 +28,9 @@ public class LobbyUIManager : MonoBehaviour
 
     private void SetupTokenButtons()
     {
-        for (int i = 0; i < tokenSprites.Length; i++)
+        int count = Mathf.Min(tokenSprites.Length, tokenButtons.Length);
+
+        for (int i = 0; i < count; i++)
         {
             int tokenId = i;
 
@@ -36,7 +38,7 @@ public class LobbyUIManager : MonoBehaviour
             {
                 continue;
             }
-            
+
             tokenButtons[i].onClick.AddListener(() => SelectToken(tokenId));
         }
     }
@@ -47,7 +49,7 @@ public class LobbyUIManager : MonoBehaviour
         {
             return null;
         }
-        
+
         return tokenSprites[tokenId];
     }
 
@@ -55,7 +57,7 @@ public class LobbyUIManager : MonoBehaviour
     {
         if (NetworkManager.Instance.isHost)
         {
-            ServerHandle.SelectToken(NetworkManager.Instance.myId, tokenId);
+            ServerHandle.SelectToken(NetworkManager.Instance.myId, tokenId); // now matches (playerID, tokenID)
         }
         else
         {
@@ -76,16 +78,12 @@ public class LobbyUIManager : MonoBehaviour
             LobbyPlayerUIElement lobbyPlayerUIElement = Instantiate(lobbyPlayerPrefab, lobbyPlayersHolder).GetComponent<LobbyPlayerUIElement>();
 
             lobbyPlayerUIElement.id = player.id;
-            
+
             lobbyPlayerUIElement.SetPlayerNameText(player.username);
             lobbyPlayerUIElement.SetReadyText(player.ready);
             
-            int displayedTokenID = player.tokenID == -1  ? 0 : player.tokenID;
-            lobbyPlayerUIElement.SetTokenImg(GetTokenSprite(displayedTokenID));
+            lobbyPlayerUIElement.SetTokenImg(GetTokenSprite(player.tokenID));
 
-            bool isLocalPlayer = player.id == NetworkManager.Instance.myId;
-            lobbyPlayerUIElement.SetupReadyBtn(this, isLocalPlayer);
-            
             lobbyPlayerUIElements.Add(lobbyPlayerUIElement);
         }
     }
@@ -94,6 +92,15 @@ public class LobbyUIManager : MonoBehaviour
     {
         BuildLobbyUI();
         RefreshTokenButtons();
+        RefreshStartButton();
+    }
+
+    private void RefreshStartButton()
+    {
+        if (startButton != null)
+        {
+            startButton.SetActive(NetworkManager.Instance.isHost && EveryoneReady());
+        }
     }
 
     private void RefreshTokenButtons()
@@ -104,71 +111,43 @@ public class LobbyUIManager : MonoBehaviour
             {
                 continue;
             }
-            
+
             bool isTaken = PlayerManager.Instance.IsTokenTaken(i, NetworkManager.Instance.myId);
-            
+
             bool isReady = PlayerManager.Instance.TryGetPlayer(NetworkManager.Instance.myId, out Player player) && player.ready;
-            
+
             tokenButtons[i].interactable = !isTaken && !isReady;
         }
     }
 
-    public void PlayerReady(int playerId, bool player_ready)
+    public void PlayerReady(int playerId, bool playerReady)
     {
         if (PlayerManager.Instance.TryGetPlayer(playerId, out Player player))
         {
-            player.ready = player_ready;
+            player.ready = playerReady;
         }
-        
+
         LobbyPlayerUIElement element = lobbyPlayerUIElements.Find(el => el.id == playerId);
 
         if (element != null)
         {
-            element.SetReadyText(player_ready);
+            element.SetReadyText(playerReady);
         }
 
         if (playerId == NetworkManager.Instance.myId)
         {
-            ready = player_ready;
+            ready = playerReady;
             RefreshTokenButtons();
         }
 
-        if (NetworkManager.Instance.isHost)
-        {
-            startButton.SetActive(EveryoneReady());
-        }
+        RefreshStartButton();
     }
 
     public void ToggleReady()
     {
-        if (!PlayerManager.Instance.TryGetPlayer(NetworkManager.Instance.myId, out Player player))
-        {
-            return;
-        }
-        
-        Debug.Log("Togled");
-
-        if (!player.ready && player.tokenID < 0)
-        {
-            return;
-        }
-
-        bool newReadyState = !player.ready;
-        
-        player.ready = newReadyState;
-
-        ready = newReadyState;
-        
-        LobbyPlayerUIElement element = lobbyPlayerUIElements.Find(el => el.id == NetworkManager.Instance.myId);
-
-        if (element != null)
-        {
-            element.SetReadyText(newReadyState);
-        }
-        
         if (NetworkManager.Instance.isHost)
         {
-            ServerSend.PlayerReady(NetworkManager.Instance.myId, newReadyState);
+            ServerHandle.ToggleReady(NetworkManager.Instance.myId);
         }
         else
         {
@@ -176,7 +155,7 @@ public class LobbyUIManager : MonoBehaviour
         }
     }
 
-    public bool EveryoneReady()
+    private bool EveryoneReady()
     {
         int playerCount = PlayerManager.Instance.players.Count;
 
@@ -184,9 +163,9 @@ public class LobbyUIManager : MonoBehaviour
         {
             return false;
         }
-        
+
         HashSet<int> selectedTokens = new HashSet<int>();
-        
+
         foreach (Player player in PlayerManager.Instance.players)
         {
             if (!player.ready || player.tokenID < 0 || player.tokenID >= TokenCount)

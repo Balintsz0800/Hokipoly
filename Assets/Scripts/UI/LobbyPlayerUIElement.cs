@@ -45,8 +45,7 @@ public class LobbyPlayerUIElement : MonoBehaviour
             return;
         }
 
-        readyBtnText.text = ready ? " NOT READY" : "READY";
-        readyBtnImage.color = ready ?  ReadyColor : NotReadyColor;
+        readyBtnText.text = ready ? "NOT READY" : "READY";
     }
 
     public void SetPlayerNameText(string playerName)

@@ -8,15 +8,20 @@ public static class ServerHandle
     {
         string username = reader.GetString();
 
+        // FIX: tell the client its own id before any PlayerJoined packets
+        // (same reliable-ordered channel, so it arrives first).
+        ServerSend.Id(sender.Id);
+
         NetworkManager.Instance.OnPlayerJoined(sender.Id, username);
     }
 
     public static void Ready(NetPeer sender, NetDataReader reader)
     {
-        ToggleReady(sender.Id);   
+        ToggleReady(sender.Id);
     }
 
-    private static void ToggleReady(int playerID)
+    // FIX: public so the host's own Ready button can use the same authoritative path.
+    public static void ToggleReady(int playerID)
     {
         if (!PlayerManager.Instance.TryGetPlayer(playerID, out Player player))
         {
@@ -29,11 +34,11 @@ public static class ServerHandle
         {
             return;
         }
-        
+
         player.ready = newReadyState;
-        
+
         ServerSend.PlayerReady(playerID, newReadyState);
-        UIManager.Instance.LobbyUI.PlayerReady(playerID, newReadyState);
+        UIManager.Instance.LobbyUI.PlayerReady(playerID, newReadyState); // also re-checks the Start button
     }
 
     public static void SelectToken(NetPeer sender, NetDataReader reader)
@@ -42,7 +47,8 @@ public static class ServerHandle
         SelectToken(sender.Id, tokenID);
     }
 
-    public static void SelectToken(int tokenID, int playerID)
+    // FIX: parameter order was (tokenID, playerID) while every caller passes (playerID, tokenID).
+    public static void SelectToken(int playerID, int tokenID)
     {
         if (!PlayerManager.Instance.TryGetPlayer(playerID, out Player player))
         {
@@ -63,9 +69,9 @@ public static class ServerHandle
         {
             return;
         }
-        
+
         player.tokenID = tokenID;
-        
+
         ServerSend.PlayerTokenSelected(playerID, tokenID);
         UIManager.Instance.LobbyUI.RefreshLobbyUI();
     }

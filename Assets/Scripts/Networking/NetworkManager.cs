@@ -10,6 +10,8 @@ public class NetworkManager : MonoBehaviour
     public bool isHost;
     public int myId;
     
+    public bool gameStarted;
+    
     public static NetworkManager Instance;
 
     private void Awake()
@@ -67,19 +69,24 @@ public class NetworkManager : MonoBehaviour
     private void OnClientConnected()
     {
         UIManager.Instance.SwitchUIState(UIState.Lobby);
-        ClientSend.SendUsername("Client");
+        ClientSend.SendUsername(UIManager.Instance.MainMenu.GetUsername());
     }
     
     private void OnServerStarted()
     {
         myId = 0;
         UIManager.Instance.SwitchUIState(UIState.Lobby);
-        OnPlayerJoined(0, "Host");
+        OnPlayerJoined(0, UIManager.Instance.MainMenu.GetUsername());
     }
     
 
     public void OnPlayerJoined(int playerId, string username, int tokenID = -1, bool ready = false)
     {
+        if (username == "")
+        {
+            username = $"Player{playerId}";
+        }
+        
         Debug.Log($"{username} joined the game ({playerId})");
         
         if (PlayerManager.Instance.TryGetPlayer(playerId, out _)) return;

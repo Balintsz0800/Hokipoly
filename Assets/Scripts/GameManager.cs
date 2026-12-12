@@ -54,21 +54,21 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
+        NetworkManager.Instance.gameStarted = true;
+
+        foreach (Player player in PlayerManager.Instance.players)
+            player.money = 1000000;
+
         ServerSend.StartGame();
         UIManager.Instance.SwitchUIState(UIState.Game);
 
         foreach (Player player in PlayerManager.Instance.players)
-        {
-            ServerSend.UpdateMoney(player.id, 1000000);
-            UIManager.Instance.GameUI.UpdateMoney(player.id, 1000000);
-        }
+            ServerSend.UpdateMoney(player.id, player.money);
 
         ServerSend.PlayerTurn(0);
         PlayersTurn(0);
 
-        if (PlayerManager.Instance.TryGetPlayer(0, out Player a))
-        {
-            playerTurn = a;
-        }
+        if (PlayerManager.Instance.TryGetPlayer(0, out Player first))
+            playerTurn = first;
     }
 }

@@ -48,61 +48,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000003451683" />
-      <entry key="S2" value="1.0045720358551644" />
-      <entry key="S5" value="1.1531926150337106" />
-      <entry key="S10" value="1.5902218012364893" />
-      <entry key="S30" value="2.9759837474361817" />
-      <entry key="S60" value="4.249044174478124" />
-      <entry key="M2" value="5.791169892403923" />
-      <entry key="M5" value="8.033905294115588" />
-      <entry key="M10" value="10.38672225793373" />
-      <entry key="M15" value="14.12571600099041" />
-      <entry key="M30" value="40.337697191365194" />
-      <entry key="H1" value="121.14622497631719" />
-      <entry key="H2" value="336.6160137703202" />
-      <entry key="H4" value="831.0962674224695" />
-      <entry key="D1" value="2666.6055355344947" />
-      <entry key="W1" value="3420.7333820590443" />
+      <entry key="MS100" value="2.2817265282987274" />
+      <entry key="MS500" value="5.7785982246763075" />
+      <entry key="S2" value="9.109496503132858" />
+      <entry key="S5" value="10.176334590596241" />
+      <entry key="S10" value="10.57586107450991" />
+      <entry key="S30" value="10.857836182785165" />
+      <entry key="S60" value="10.972892164026996" />
+      <entry key="M2" value="11.17666372440841" />
+      <entry key="M5" value="11.537850320371284" />
+      <entry key="M10" value="12.688307569164293" />
+      <entry key="M15" value="15.959207918031064" />
+      <entry key="M30" value="35.17837257141946" />
+      <entry key="H1" value="98.69448971864904" />
+      <entry key="H2" value="286.3807379786955" />
+      <entry key="H4" value="753.4058387095353" />
+      <entry key="D1" value="2654.342843506236" />
+      <entry key="W1" value="3473.901701008592" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.982323213101763E-133" />
-      <entry key="MS500" value="3.1263185496979925E-27" />
-      <entry key="S2" value="2.6818745509348083E-7" />
-      <entry key="S5" value="0.003664914377213609" />
-      <entry key="S10" value="0.1170295360478998" />
-      <entry key="S30" value="1.5088786698477472" />
-      <entry key="S60" value="3.04547754978104" />
-      <entry key="M2" value="4.587900944921823" />
-      <entry key="M5" value="6.390107411450496" />
-      <entry key="M10" value="7.762933133412997" />
-      <entry key="M15" value="8.964551101999028" />
-      <entry key="M30" value="14.736345470489333" />
-      <entry key="H1" value="32.786564073021694" />
-      <entry key="H2" value="83.70411418119137" />
-      <entry key="H4" value="197.05916283066438" />
-      <entry key="D1" value="586.8599290058634" />
-      <entry key="W1" value="740.6189419697808" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.063207566436631E-161" />
+      <entry key="S2" value="5.710242008297701E-41" />
+      <entry key="S5" value="7.992116499065476E-17" />
+      <entry key="S10" value="8.939863812757711E-9" />
+      <entry key="S30" value="0.0020754405654937755" />
+      <entry key="S60" value="0.04555700347360191" />
+      <entry key="M2" value="0.21344088134863234" />
+      <entry key="M5" value="0.5443380012114984" />
+      <entry key="M10" value="1.1148282745081182" />
+      <entry key="M15" value="2.451905869062272" />
+      <entry key="M30" value="9.040557455180712" />
+      <entry key="H1" value="26.31868578579516" />
+      <entry key="H2" value="72.77211813793845" />
+      <entry key="H4" value="181.5779104990188" />
+      <entry key="D1" value="589.0005234910043" />
+      <entry key="W1" value="757.378651093124" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.103103813081061E-6" />
-      <entry key="MS500" value="0.06434625532691916" />
-      <entry key="S2" value="0.5070424592551249" />
-      <entry key="S5" value="0.8953629971615403" />
-      <entry key="S10" value="1.5244355338534188" />
-      <entry key="S30" value="4.353925440058425" />
-      <entry key="S60" value="7.197445711178775" />
-      <entry key="M2" value="10.313750603815537" />
-      <entry key="M5" value="14.389079626686168" />
-      <entry key="M10" value="18.128455824326416" />
-      <entry key="M15" value="23.073409643914207" />
-      <entry key="M30" value="55.05751292908462" />
-      <entry key="H1" value="153.91220301308368" />
-      <entry key="H2" value="420.29485361244673" />
-      <entry key="H4" value="1028.1270910449584" />
-      <entry key="D1" value="3253.451075666541" />
-      <entry key="W1" value="4161.349690229343" />
+      <entry key="MS100" value="2.127370758632789" />
+      <entry key="MS500" value="5.501641021757668" />
+      <entry key="S2" value="8.886313153615577" />
+      <entry key="S5" value="10.060263144692577" />
+      <entry key="S10" value="10.51240103774157" />
+      <entry key="S30" value="10.837423958922853" />
+      <entry key="S60" value="11.00677390419487" />
+      <entry key="M2" value="11.383719216520076" />
+      <entry key="M5" value="12.079210957011941" />
+      <entry key="M10" value="13.800780979092158" />
+      <entry key="M15" value="18.40778897752488" />
+      <entry key="M30" value="44.21185094118616" />
+      <entry key="H1" value="125.00024925449193" />
+      <entry key="H2" value="359.1332169711169" />
+      <entry key="H4" value="934.9588959641337" />
+      <entry key="D1" value="3243.3291781004727" />
+      <entry key="W1" value="4231.277696720414" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -114,31 +114,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.sourceCode.C#",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Standalone Player" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="$PROJECT_DIR$/../../../Hokipoly BUILDS\Hokipoly.exe" />
@@ -151,9 +151,9 @@
       <method v="2" />
     </configuration>
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="D:\Unity\6000.2.12f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-projectPath D:\Unity\Projects\Hokipoly -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="D:\Unity\Projects\Hokipoly" />
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.2.12f1\Editor\Unity.exe" />
+      <option name="PROGRAM_PARAMETERS" value="-projectPath D:\GameDev\Hokipoly -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="D:\GameDev\Hokipoly" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
@@ -161,9 +161,9 @@
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="D:\Unity\6000.2.12f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath D:\Unity\Projects\Hokipoly -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="D:\Unity\Projects\Hokipoly" />
+      <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.2.12f1\Editor\Unity.exe" />
+      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath D:\GameDev\Hokipoly -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="D:\GameDev\Hokipoly" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
@@ -172,12 +172,10 @@
     </configuration>
     <configuration name="Attach to Unity Editor" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false">
       <option name="allowRunningInParallel" value="false" />
+      <option name="coreClr" value="false" />
       <option name="listenPortForConnections" value="false" />
       <option name="pid" />
       <option name="projectPathOnTarget" />
-      <option name="runtimes">
-        <list />
-      </option>
       <option name="selectedOptions">
         <list />
       </option>
