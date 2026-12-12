@@ -29,23 +29,37 @@ public class LobbyPlayerUIElement : MonoBehaviour
             return;
         }
         
+        readyButton.onClick.RemoveAllListeners();
         readyButton.interactable = isLocalPlayer;
+        
+        Debug.Log("Ready button setup. Local player: " + isLocalPlayer);
 
         if (isLocalPlayer)
         {
+            Debug.Log("READY BUTTON CLICKED");
             readyButton.onClick.AddListener(lobbyUIManager.ToggleReady);
-            Debug.Log("clicked" + id);
         }
     }
     
     public void SetReadyText(bool ready)
     {
-        if (readyButton == null || readyBtnText == null || readyBtnImage == null)
+        string stateText = ready ? "READY" : "NOT READY";
+        Color stateColor = ready ?  ReadyColor : NotReadyColor;
+
+        if (readyBtnText != null)
         {
-            return;
+            readyBtnText.text = stateText;
         }
 
-        readyBtnText.text = ready ? "NOT READY" : "READY";
+        if (readyText != null)
+        {
+            readyText.text = stateText;
+        }
+
+        if (readyBtnImage != null)
+        {
+            readyBtnImage.color = stateColor;
+        }
     }
 
     public void SetPlayerNameText(string playerName)
