@@ -27,4 +27,4 @@ We used AI tools to help speed up development, mainly for finding bugs and writi
 
 ## Status
 
-Still very much unfinished. Houses, trading and loans are coming in the bonus weeks.
+Still very much unfinished.
